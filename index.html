@@ -12,12 +12,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /*
-  디자인 구상:
-  1) 분필 칠판과 나무 교탁 (짙은 초록색)
-  2) 공원 스탬프 랠리 안내판 (원목 + 오렌지)
-  3) 어린이 일간 신문 스타일의 치이카와 스티커 수첩 (따뜻한 크림 도트 종이 + 파스텔 배지 + 진한 코코아 잉크)
-  → 가족보드에서 매일 들어와 하단 탭 없이 '오늘 5단어 → 테스트 → 완료 스티커'로
-     자연스럽게 이어지는 집중형 학습 흐름. 스티커북·통계는 상단 버튼으로 별도 열람.
+  깔끔한 학습 집중형 디자인:
+  - 따뜻한 크림 도트 종이 바탕 + 파스텔 배지 + 진한 코코아 잉크
+  - 스티커·스티커북·주말복습 모두 없이 매일 겹치지 않는 5단어 → 5문제 테스트 → 완료!
+  - 가족보드에서 매일 들어와 학습 후 돌아가 퀘스트 완료 체크를 하는 용도
 */
 
 :root {
@@ -83,89 +81,62 @@ body {
   padding: 12px 15px 28px;
 }
 
-/* Header / Masthead */
+/* Header */
 .masthead {
   background: var(--card);
   border: 2.5px solid var(--ink);
   border-radius: 22px;
-  padding: 12px 14px;
+  padding: 13px 16px;
   box-shadow: 0 5px 0 #E7DACB;
-}
-
-.masthead-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 
-.brand-row {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-}
-
-.brand-sticker {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
+.brand-info { min-width: 0; }
 
 .brand-title {
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 21px;
-  line-height: 1.15;
+  font-size: 22px;
+  line-height: 1.2;
   margin: 0;
   color: var(--ink);
   letter-spacing: -0.2px;
+  white-space: nowrap;
 }
 
 .brand-sub {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
-  margin: 2px 0 0;
+  margin: 3px 0 0;
   font-weight: 700;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .top-pill-btn {
   border: 2px solid var(--ink);
   border-radius: 999px;
-  min-height: 40px;
-  padding: 0 11px;
+  min-height: 38px;
+  padding: 0 13px;
   font-family: "Pretendard", sans-serif;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  box-shadow: 0 2px 0 var(--ink);
-  white-space: nowrap;
-}
-.top-pill-btn:active { transform: translateY(2px); box-shadow: none; }
-.btn-sticker-open {
-  background: var(--butter);
-  color: var(--butter-ink);
-}
-.btn-sticker-open.active {
-  background: var(--ink);
-  color: #FFFDF8;
-}
-.btn-font {
+  justify-content: center;
   background: #FAF6F0;
   color: var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
+.top-pill-btn:active { transform: translateY(2px); box-shadow: none; }
 
-/* Step Flow Bar (연속 학습 단계 표시) */
+/* 2-Step Continuous Flow Bar */
 .step-flow {
   margin-top: 12px;
   background: var(--card);
@@ -177,9 +148,9 @@ body {
 
 .step-row {
   display: grid;
-  grid-template-columns: 1fr auto 1fr auto 1fr;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .flow-step {
@@ -187,10 +158,10 @@ body {
   background: #FAF6F0;
   color: var(--muted);
   border-radius: 14px;
-  min-height: 44px;
-  padding: 5px 6px;
+  min-height: 46px;
+  padding: 6px 10px;
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.15;
   cursor: pointer;
   display: flex;
@@ -201,10 +172,10 @@ body {
 }
 .flow-step .fs-sub {
   font-family: "Pretendard", sans-serif;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   opacity: 0.85;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 .flow-step.current {
   background: var(--peach);
@@ -212,27 +183,24 @@ body {
   color: var(--ink);
   box-shadow: 0 2px 0 var(--ink);
 }
-.flow-step.weekend.current {
-  background: var(--pink);
-}
 .flow-step.done {
   background: var(--mint);
   border-color: #5BB381;
   color: var(--mint-ink);
 }
 .flow-arrow {
-  font-size: 13px;
+  font-size: 14px;
   color: #BFB2A3;
   font-weight: 800;
 }
 
 .day-switcher-bar {
-  margin-top: 8px;
+  margin-top: 9px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 8px;
+  padding-top: 9px;
   border-top: 1.5px dashed var(--line);
 }
 .day-now-label {
@@ -240,12 +208,11 @@ body {
   font-weight: 800;
   color: var(--sky-ink);
   background: var(--sky);
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
-}
-.day-now-label.wknd {
-  background: var(--pink);
-  color: var(--pink-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .pick-toggle-btn {
   border: 1.5px solid var(--line);
@@ -257,56 +224,30 @@ body {
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-/* Collapsible Selector */
+/* Collapsible Day Grid */
 .selector-panel {
   margin-top: 8px;
   padding-top: 10px;
   border-top: 1.5px solid var(--line);
 }
-.week-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  min-width: 0;
-  scrollbar-width: none;
-}
-.week-row::-webkit-scrollbar { display: none; }
-.week-chip {
-  flex: 0 0 auto;
-  border: 2px solid var(--line);
-  background: #FAF6F0;
-  color: var(--muted);
-  border-radius: 999px;
-  padding: 5px 12px;
-  min-height: 36px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.week-chip.active {
-  background: var(--ink);
-  color: #FFFDF8;
-  border-color: var(--ink);
-}
-.day-row {
-  margin-top: 8px;
+.day-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
 }
 .day-btn {
   border: 2px solid var(--line);
   background: #FFFFFF;
   color: var(--ink);
-  border-radius: 13px;
-  min-height: 46px;
+  border-radius: 12px;
+  min-height: 44px;
   padding: 4px 2px;
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 14.5px;
+  font-size: 13.5px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -316,7 +257,7 @@ body {
 }
 .day-btn .mark {
   font-family: "Pretendard", sans-serif;
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--muted);
   margin-top: 2px;
   font-weight: 700;
@@ -331,15 +272,8 @@ body {
   border-color: #74C69D;
   color: var(--mint-ink);
 }
-.day-btn.wknd {
-  background: var(--lavender);
-  border-color: #C7B2F0;
-  color: var(--lavender-ink);
-}
-.day-btn.wknd.active {
-  background: var(--pink);
-  border-color: var(--ink);
-  color: var(--ink);
+.day-btn.is-today:not(.active) {
+  border-color: var(--accent);
 }
 
 /* Section Heading */
@@ -372,7 +306,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: 8px 0 12px;
+  margin: 10px 0 12px;
 }
 .dot-step {
   min-width: 44px;
@@ -406,15 +340,8 @@ body {
   background: var(--card);
   border: 2.5px solid var(--ink);
   border-radius: 26px;
-  padding: 18px 17px;
+  padding: 20px 18px;
   box-shadow: 0 6px 0 #E5D9CA;
-}
-
-.word-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
 }
 
 .word-meta {
@@ -435,19 +362,11 @@ body {
 .pill-hanja { background: var(--lavender); color: var(--lavender-ink); }
 .pill-num { background: var(--butter); color: var(--butter-ink); }
 
-.word-sticker {
-  width: 66px;
-  height: 66px;
-  object-fit: contain;
-  flex-shrink: 0;
-  margin-top: -4px;
-}
-
 .big-word {
   font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 42px;
+  font-size: 44px;
   line-height: 1.15;
-  margin: 6px 0 12px;
+  margin: 10px 0 14px;
   color: var(--ink);
 }
 
@@ -600,7 +519,6 @@ body {
 .btn-primary { background: var(--accent); color: #FFFFFF; }
 .btn-mint { background: #4FB87C; color: #FFFFFF; }
 .btn-butter { background: var(--butter); color: var(--ink); }
-.btn-pink { background: #F07CA5; color: #FFFFFF; }
 
 .subtle-jump {
   text-align: center;
@@ -728,59 +646,35 @@ body {
 .feedback-box {
   margin-top: 14px;
   border-radius: 18px;
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  padding: 13px 15px;
   border: 2px solid transparent;
 }
 .feedback-box.ok { background: var(--ok-bg); border-color: #7AD0A0; color: #145430; }
 .feedback-box.bad { background: var(--bad-bg); border-color: #EEA1A9; color: #7A1F28; }
-.feedback-sticker { width: 52px; height: 52px; object-fit: contain; flex-shrink: 0; }
-.feedback-text { font-size: 14px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+.feedback-text { font-size: 14.5px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
 
 /* Result Card */
 .result-card {
   background: var(--card);
   border: 2.5px solid var(--ink);
   border-radius: 26px;
-  padding: 24px 18px;
+  padding: 26px 20px;
   text-align: center;
   box-shadow: 0 6px 0 #E5D9CA;
 }
-.result-sticker {
-  width: 110px;
-  height: 110px;
-  object-fit: contain;
-  animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-@keyframes popIn {
-  0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
-  100% { transform: scale(1) rotate(0deg); opacity: 1; }
-}
-.result-score { font-family: "Jua", sans-serif; font-size: 38px; margin: 6px 0 4px; }
-.result-msg { font-size: 16px; font-weight: 700; color: var(--muted); margin: 0 0 14px; }
-.stamp-earned {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--butter);
-  border: 2px dashed #D99B00;
-  color: #6B4D00;
-  border-radius: 16px;
-  padding: 8px 16px;
-  font-weight: 800;
-  font-size: 14.5px;
-  margin-bottom: 14px;
-}
+.result-badge { font-size: 56px; line-height: 1; margin-bottom: 6px; }
+.result-score { font-family: "Jua", sans-serif; font-size: 40px; margin: 6px 0 4px; }
+.result-msg { font-size: 16px; font-weight: 700; color: var(--muted); margin: 0 0 16px; }
 .next-mission-note {
   background: var(--mint);
+  border: 2px solid #5BB381;
   color: var(--mint-ink);
-  border-radius: 14px;
-  padding: 9px 12px;
-  font-size: 13.5px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 14.5px;
   font-weight: 800;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+  word-break: keep-all;
 }
 .wrong-list {
   text-align: left;
@@ -788,163 +682,11 @@ body {
   border: 1.5px solid #F2C4C9;
   border-radius: 16px;
   padding: 12px 14px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .wrong-list h4 { margin: 0 0 8px; font-size: 14px; color: #8A2430; }
 .wrong-item { font-size: 14px; padding: 5px 0; border-top: 1px dashed #F0D2D6; }
 .wrong-item:first-of-type { border-top: none; }
-
-/* Weekend */
-.wknd-hero {
-  background: linear-gradient(135deg, #FFE6F0, #EDE2FF);
-  border: 2.5px solid var(--ink);
-  border-radius: 22px;
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  box-shadow: 0 4px 0 #E0D3E8;
-  margin: 12px 0;
-}
-.wknd-hero img { width: 68px; height: 68px; object-fit: contain; flex-shrink: 0; }
-.wknd-hero h3 { font-family: "Jua", sans-serif; font-size: 19.5px; margin: 0 0 3px; }
-.wknd-hero p { margin: 0; font-size: 13px; color: #4A385C; font-weight: 700; }
-
-.flashcard {
-  background: var(--card);
-  border: 2.5px solid var(--ink);
-  border-radius: 26px;
-  padding: 28px 20px;
-  min-height: 240px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  box-shadow: 0 6px 0 #E5D9CA;
-  cursor: pointer;
-  user-select: none;
-}
-.flashcard.flipped { background: #FFF9EB; }
-.fc-hint { font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 10px; }
-.fc-word { font-family: "Jua", sans-serif; font-size: 44px; margin: 6px 0; }
-.fc-meaning { font-size: 18px; font-weight: 800; margin: 0 0 10px; word-break: keep-all; }
-.fc-ex { font-size: 14.5px; color: var(--muted); margin: 0; word-break: keep-all; }
-
-.wknd-quiz-choices {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-/* Sticker Book View */
-.sticker-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 14px 0 10px;
-}
-.back-btn {
-  border: 2px solid var(--ink);
-  background: #FFFFFF;
-  color: var(--ink);
-  border-radius: 999px;
-  min-height: 40px;
-  padding: 0 14px;
-  font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 14.5px;
-  cursor: pointer;
-  box-shadow: 0 2px 0 var(--ink);
-}
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.stat-box {
-  background: var(--card);
-  border: 2px solid var(--line);
-  border-radius: 18px;
-  padding: 12px 8px;
-  text-align: center;
-  box-shadow: var(--shadow-sm);
-}
-.stat-num { font-family: "Jua", sans-serif; font-size: 26px; line-height: 1.1; }
-.stat-lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 4px; }
-
-.stamp-week-card {
-  background: var(--card);
-  border: 2px solid var(--ink);
-  border-radius: 22px;
-  padding: 14px;
-  margin-bottom: 12px;
-  box-shadow: 0 4px 0 #E5D9CA;
-}
-.stamp-week-title { font-family: "Jua", sans-serif; font-size: 16.5px; margin: 0 0 10px; }
-.stamp-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
-}
-.stamp-slot {
-  aspect-ratio: 1 / 1.12;
-  border: 2px dashed #D6C7B7;
-  border-radius: 14px;
-  background: #FCF8F3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 4px;
-  cursor: pointer;
-}
-.stamp-slot.filled { border-style: solid; border-color: var(--ink); background: var(--mint); }
-.stamp-slot.wknd.filled { background: var(--pink); }
-.stamp-slot img { width: 34px; height: 34px; object-fit: contain; }
-.stamp-slot .s-day { font-family: "Jua", sans-serif; font-size: 12px; color: var(--muted); margin-top: 2px; }
-.stamp-slot.filled .s-day { color: var(--ink); }
-.stamp-slot .s-score { font-size: 10px; font-weight: 800; color: var(--mint-ink); }
-.stamp-slot.wknd.filled .s-score { color: var(--pink-ink); }
-
-.reset-area { text-align: center; margin-top: 16px; }
-.reset-link {
-  background: none;
-  border: 1.5px solid var(--line);
-  color: var(--muted);
-  border-radius: 999px;
-  padding: 8px 16px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  min-height: 40px;
-}
-
-/* Modal */
-.modal-bg {
-  position: fixed;
-  inset: 0;
-  background: rgba(45, 40, 37, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 200;
-}
-.modal-box {
-  background: var(--card);
-  border: 2.5px solid var(--ink);
-  border-radius: 22px;
-  padding: 20px;
-  max-width: 340px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 8px 0 rgba(45,40,37,0.18);
-}
-.modal-box h3 { font-family: "Jua", sans-serif; margin: 0 0 8px; font-size: 20px; }
-.modal-box p { margin: 0 0 16px; font-size: 14.5px; color: var(--muted); }
 
 /* Confetti */
 .confetti-piece {
@@ -962,92 +704,68 @@ body {
   100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
 }
 
-.hidden { display: none !important; }
-
 @media (min-width: 680px) {
   .wrap { padding: 20px 24px 36px; }
-  .brand-title { font-size: 24px; }
+  .brand-title { font-size: 25px; }
   .big-word { font-size: 48px; }
   .word-card { padding: 24px 26px; }
-  .stamp-slot img { width: 42px; height: 42px; }
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <!-- Header with top Sticker Book button -->
   <header class="masthead">
-    <div class="masthead-top">
-      <div class="brand-row">
-        <img class="brand-sticker" src="assets/stickers/duo_chihachi.png" alt="치이카와 친구들">
-        <div>
-          <h1 class="brand-title">하루 5단어 어휘 놀이</h1>
-          <p class="brand-sub" id="headerSub">오늘 5단어 배우고 테스트로 완성해요!</p>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button type="button" class="top-pill-btn btn-sticker-open" id="stickerOpenBtn">
-          ⭐ <span id="stickerBadgeCount">스티커북</span>
-        </button>
-        <button type="button" class="top-pill-btn btn-font" id="fontToggle">보통</button>
-      </div>
+    <div class="brand-info">
+      <h1 class="brand-title">📚 하루 5단어 어휘 놀이</h1>
+      <p class="brand-sub" id="headerSub">매일 겹치지 않는 5단어 학습 후 테스트</p>
     </div>
+    <button type="button" class="top-pill-btn" id="fontToggle">보통</button>
   </header>
 
-  <!-- Continuous Learning Flow Bar (hidden while viewing Sticker Book) -->
   <section class="step-flow" id="stepFlowCard"></section>
-
-  <!-- Main Content -->
   <main id="appMain"></main>
-</div>
-
-<!-- Reset Confirmation Modal -->
-<div class="modal-bg hidden" id="resetModal">
-  <div class="modal-box">
-    <h3>기록을 초기화할까요?</h3>
-    <p>모은 스티커와 테스트 점수, 외운 단어 표시가 모두 지워집니다.</p>
-    <div class="nav-row">
-      <button type="button" class="btn" id="resetCancel">취소</button>
-      <button type="button" class="btn btn-primary" id="resetConfirm">초기화</button>
-    </div>
-  </div>
 </div>
 
 <script src="vocab-data.js"></script>
 <script>
 (function() {
   const DATA = window.VOCAB_CURRICULUM || [];
+
+  // 모든 세트를 평탄화: 매일 겹치지 않는 5단어씩 하루 단위(Day 1..N)로 제공
+  // (주말 복습 별도 없음 — 월~일 매일 동일한 ① 5단어 → ② 테스트 → 완료 흐름)
+  const DAYS = [];
   const ALL_WORDS = [];
-  DATA.forEach(w => w.days.forEach(d => d.words.forEach(item => {
-    ALL_WORDS.push(Object.assign({}, item, { week: w.week, day: d.day, dayLabel: d.label }));
-  })));
+  DATA.forEach(w => {
+    (w.days || []).forEach(d => {
+      const words = (d.words || []).slice();
+      if (!words.length) return;
+      DAYS.push({
+        dayNo: DAYS.length + 1,
+        title: d.title || ("어휘 모음 " + (DAYS.length + 1)),
+        words
+      });
+      words.forEach(item => ALL_WORDS.push(item));
+    });
+  });
 
-  const WORD_STICKERS = [
-    "assets/stickers/chiikawa_wave.png",
-    "assets/stickers/hachiware_smile.png",
-    "assets/stickers/usagi_smile.png",
-    "assets/stickers/chiikawa_heart.png",
-    "assets/stickers/hachiware_wave.png"
-  ];
-  const DAY_STAMP_STICKERS = [
-    "assets/stickers/chiikawa_v.png",
-    "assets/stickers/hachiware_smile.png",
-    "assets/stickers/usagi_v.png",
-    "assets/stickers/chiikawa_heart.png",
-    "assets/stickers/usagi_jump.png"
-  ];
-  const OK_STICKERS = [
-    "assets/stickers/usagi_jump.png",
-    "assets/stickers/chiikawa_heart.png",
-    "assets/stickers/usagi_v.png",
-    "assets/stickers/hachiware_wave.png"
-  ];
-  const BAD_STICKERS = [
-    "assets/stickers/chiikawa_peek.png",
-    "assets/stickers/chiikawa_wave.png"
-  ];
+  // 시작일(2026-12-22 KST) 기준 오늘이 몇 일차인지 자동 계산 (매일 다른 5단어, 중복 없음)
+  const START_UTC = Date.UTC(2026, 11, 22);
+  function getKstTodayInfo() {
+    const kst = new Date(Date.now() + 9 * 3600 * 1000);
+    const y = kst.getUTCFullYear();
+    const m = kst.getUTCMonth();
+    const d = kst.getUTCDate();
+    const dow = kst.getUTCDay();
+    const names = ["일", "월", "화", "수", "목", "금", "토"];
+    const todayUtc = Date.UTC(y, m, d);
+    const diffDays = Math.floor((todayUtc - START_UTC) / 86400000);
+    return {
+      dateStr: (m + 1) + "/" + d + "(" + names[dow] + ")",
+      todayIdx: Math.max(0, Math.min(DAYS.length - 1, diffDays))
+    };
+  }
+  const todayInfo = getKstTodayInfo();
 
-  // Key-by-key localStorage helpers (never write defaults at load)
   const LS = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, String(v)); } catch {} },
@@ -1055,57 +773,24 @@ body {
   };
 
   function wordKey(id) { return "vocab_word_" + id; }
-  function doneKey(w, d) { return "vocab_done_w" + w + "d" + d; }
-  function quizKey(w, d) { return "vocab_quiz_w" + w + "d" + d; }
-  function wkndKey(w) { return "vocab_wknd_w" + w; }
+  function doneKey(dayNo) { return "vocab_day_done_" + dayNo; }
+  function quizKey(dayNo) { return "vocab_day_quiz_" + dayNo; }
 
   function isWordMemorized(id) { return LS.get(wordKey(id)) === "1"; }
-  function isDayDone(w, d) { return LS.get(doneKey(w, d)) === "1"; }
-  function getDayBest(w, d) {
-    const v = LS.get(quizKey(w, d));
+  function isDayDone(dayNo) { return LS.get(doneKey(dayNo)) === "1"; }
+  function getDayBest(dayNo) {
+    const v = LS.get(quizKey(dayNo));
     return v !== null ? Number(v) : null;
   }
-  function getWkndBest(w) {
-    const v = LS.get(wkndKey(w));
-    return v !== null ? v : null;
-  }
 
-  const now = new Date();
-  const dow = now.getDay(); // 0=Sun, 6=Sat
-  const isRealWeekend = (dow === 0 || dow === 6);
-  const weekNames = ["일", "월", "화", "수", "목", "금", "토"];
-  const dateStr = (now.getMonth() + 1) + "/" + now.getDate() + "(" + weekNames[dow] + ")";
-
-  function findNextMission() {
-    for (const w of DATA) {
-      for (const d of w.days) {
-        if (!isDayDone(w.week, d.day)) {
-          return { week: w.week, day: d.day, isWeekend: false };
-        }
-      }
-      if (!getWkndBest(w.week)) {
-        return { week: w.week, day: 1, isWeekend: true };
-      }
-    }
-    return { week: 1, day: 1, isWeekend: isRealWeekend };
-  }
-
-  const init = findNextMission();
   const state = {
-    view: "learn",         // "learn" | "stickers"
     pickerOpen: false,
-    week: init.week,
-    day: init.day,
-    isWeekend: isRealWeekend ? true : init.isWeekend,
-    stage: "study",        // weekday: "study" | "quiz" | "result" ; weekend: "review" | "quizPick" | "quiz" | "result"
+    dayIdx: todayInfo.todayIdx,
+    stage: "study",   // "study" | "quiz" | "result"
     wordIdx: 0,
-    quiz: null,
-    fcIdx: 0,
-    fcFlipped: false,
-    wkndQuiz: null
+    quiz: null
   };
 
-  // Font size
   function applyFont() {
     const lg = LS.get("vocab_font") === "large";
     document.documentElement.classList.toggle("font-large", lg);
@@ -1145,15 +830,15 @@ body {
 
   function burstConfetti() {
     const colors = ["#FF8A65", "#FFD166", "#6BCB77", "#4D96FF", "#F07CA5", "#B983FF"];
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 32; i++) {
       const el = document.createElement("div");
       el.className = "confetti-piece";
       el.style.left = (Math.random() * 100) + "vw";
       el.style.background = colors[i % colors.length];
-      el.style.animationDelay = (Math.random() * 0.45) + "s";
+      el.style.animationDelay = (Math.random() * 0.4) + "s";
       el.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 2300);
+      setTimeout(() => el.remove(), 2200);
     }
   }
 
@@ -1172,18 +857,6 @@ body {
     return escaped.replace(re, '<span class="hl">$1</span>');
   }
 
-  function getWeekObj(wNum) { return DATA.find(w => w.week === wNum) || DATA[0]; }
-  function getDayObj(wNum, dNum) {
-    const w = getWeekObj(wNum);
-    return w.days.find(d => d.day === dNum) || w.days[0];
-  }
-  function getWeekWords(wNum) {
-    const w = getWeekObj(wNum);
-    const list = [];
-    w.days.forEach(d => d.words.forEach(item => list.push(item)));
-    return list;
-  }
-
   function shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -1193,21 +866,8 @@ body {
     return a;
   }
 
-  function countStats() {
-    let memCount = 0;
-    let dayStamps = 0;
-    let wkndStamps = 0;
-    ALL_WORDS.forEach(w => { if (isWordMemorized(w.id)) memCount++; });
-    DATA.forEach(w => {
-      w.days.forEach(d => { if (isDayDone(w.week, d.day)) dayStamps++; });
-      if (getWkndBest(w.week)) wkndStamps++;
-    });
-    return { memCount, dayStamps, wkndStamps, totalStamps: dayStamps + wkndStamps };
-  }
-
-  function buildQuizQuestions(words, count) {
-    const targetWords = shuffle(words).slice(0, count);
-    return targetWords.map((item, idx) => {
+  function buildQuizQuestions(words) {
+    return shuffle(words).map((item, idx) => {
       const typeIdx = idx % 3;
       const otherPool = ALL_WORDS.filter(x => x.id !== item.id && x.pos === item.pos);
       const fallbackPool = ALL_WORDS.filter(x => x.id !== item.id);
@@ -1243,42 +903,21 @@ body {
     });
   }
 
-  function goDay(week, day, isWeekend) {
-    state.view = "learn";
-    state.week = week;
-    state.day = day;
-    state.isWeekend = !!isWeekend;
-    state.stage = isWeekend ? "review" : "study";
+  function goDay(idx) {
+    state.dayIdx = Math.max(0, Math.min(DAYS.length - 1, idx));
+    state.stage = "study";
     state.wordIdx = 0;
     state.quiz = null;
-    state.fcIdx = 0;
-    state.fcFlipped = false;
-    state.wkndQuiz = null;
     state.pickerOpen = false;
     window.scrollTo({ top: 0, behavior: "smooth" });
     render();
   }
 
   function startDailyQuiz() {
-    const dObj = getDayObj(state.week, state.day);
+    const dayObj = DAYS[state.dayIdx];
     state.stage = "quiz";
     state.quiz = {
-      questions: buildQuizQuestions(dObj.words, dObj.words.length),
-      idx: 0,
-      score: 0,
-      selected: null,
-      wrongs: [],
-      done: false
-    };
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    render();
-  }
-
-  function startWeekendQuiz(count) {
-    const weekWords = getWeekWords(state.week);
-    state.stage = "quiz";
-    state.wkndQuiz = {
-      questions: buildQuizQuestions(weekWords, count),
+      questions: buildQuizQuestions(dayObj.words),
       idx: 0,
       score: 0,
       selected: null,
@@ -1290,169 +929,75 @@ body {
   }
 
   function renderHeader() {
-    const stats = countStats();
-    document.getElementById("stickerBadgeCount").textContent = "스티커북 " + stats.totalStamps + "/24";
-    const sBtn = document.getElementById("stickerOpenBtn");
-    sBtn.classList.toggle("active", state.view === "stickers");
-    const sub = document.getElementById("headerSub");
-    if (state.view === "stickers") {
-      sub.textContent = "외운 단어 " + stats.memCount + "/100 · 왕관 " + stats.wkndStamps + "/4";
-    } else if (state.isWeekend) {
-      sub.textContent = dateStr + " · 이번 주 25단어 주말 복습!";
-    } else {
-      sub.textContent = dateStr + " · 5단어 배우고 테스트로 완성!";
-    }
+    document.getElementById("headerSub").textContent =
+      todayInfo.dateStr + " · 준비된 어휘 " + DAYS.length + "일치(" + ALL_WORDS.length + "단어)";
   }
-
-  document.getElementById("stickerOpenBtn").addEventListener("click", () => {
-    state.view = (state.view === "stickers") ? "learn" : "stickers";
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    render();
-  });
 
   function renderStepFlow() {
     const card = document.getElementById("stepFlowCard");
-    if (state.view === "stickers") {
-      card.classList.add("hidden");
-      return;
-    }
-    card.classList.remove("hidden");
-
-    const wObj = getWeekObj(state.week);
-    const dObj = getDayObj(state.week, state.day);
-    const dayDone = isDayDone(wObj.week, dObj.day);
-    const wkndDone = !!getWkndBest(wObj.week);
-
-    let stepHtml = "";
-    if (!state.isWeekend) {
-      const s1Cls = "flow-step" + (state.stage === "study" ? " current" : " done");
-      const s2Cls = "flow-step" + (state.stage === "quiz" ? " current" : (state.stage === "result" || dayDone ? " done" : ""));
-      const s3Cls = "flow-step" + (state.stage === "result" ? " current" : (dayDone ? " done" : ""));
-      stepHtml = `
-        <div class="step-row">
-          <button type="button" class="${s1Cls}" id="step1Btn">
-            <span>① 단어 5개</span>
-            <span class="fs-sub">${state.stage === "study" ? (state.wordIdx + 1) + "/5 학습 중" : "학습 완료"}</span>
-          </button>
-          <span class="flow-arrow">▸</span>
-          <button type="button" class="${s2Cls}" id="step2Btn">
-            <span>② 테스트</span>
-            <span class="fs-sub">${state.stage === "quiz" ? "5문제 도전" : (dayDone ? "최고 " + getDayBest(wObj.week, dObj.day) + "/5" : "이어서 풀기")}</span>
-          </button>
-          <span class="flow-arrow">▸</span>
-          <button type="button" class="${s3Cls}" id="step3Btn">
-            <span>③ 스티커</span>
-            <span class="fs-sub">${dayDone ? "획득 완료!" : "완료 보상"}</span>
-          </button>
-        </div>
-      `;
-    } else {
-      const s1Cls = "flow-step weekend" + (state.stage === "review" ? " current" : " done");
-      const s2Cls = "flow-step weekend" + ((state.stage === "quizPick" || state.stage === "quiz") ? " current" : (state.stage === "result" || wkndDone ? " done" : ""));
-      const s3Cls = "flow-step weekend" + (state.stage === "result" ? " current" : (wkndDone ? " done" : ""));
-      stepHtml = `
-        <div class="step-row">
-          <button type="button" class="${s1Cls}" id="step1Btn">
-            <span>① 25단어 복습</span>
-            <span class="fs-sub">${state.stage === "review" ? (state.fcIdx + 1) + "/25 카드" : "확인 완료"}</span>
-          </button>
-          <span class="flow-arrow">▸</span>
-          <button type="button" class="${s2Cls}" id="step2Btn">
-            <span>② 주말 퀴즈</span>
-            <span class="fs-sub">${wkndDone ? "기록 " + getWkndBest(wObj.week) : "10/25문제"}</span>
-          </button>
-          <span class="flow-arrow">▸</span>
-          <button type="button" class="${s3Cls}" id="step3Btn">
-            <span>③ 왕관</span>
-            <span class="fs-sub">${wkndDone ? "획득 완료!" : "주말 보상"}</span>
-          </button>
-        </div>
-      `;
-    }
+    const dayObj = DAYS[state.dayIdx];
+    const done = isDayDone(dayObj.dayNo);
+    const s1Cls = "flow-step" + (state.stage === "study" ? " current" : " done");
+    const s2Cls = "flow-step" + (state.stage === "quiz" || state.stage === "result" ? " current" : (done ? " done" : ""));
+    const isToday = state.dayIdx === todayInfo.todayIdx;
 
     let pickerHtml = "";
     if (state.pickerOpen) {
-      const weekChips = DATA.map(w => {
-        const doneCnt = w.days.filter(d => isDayDone(w.week, d.day)).length;
-        return `<button type="button" class="week-chip ${state.week === w.week ? "active" : ""}" data-week="${w.week}">${w.week}주차 (${doneCnt}/5)</button>`;
+      const grid = DAYS.map((d, i) => {
+        const dDone = isDayDone(d.dayNo);
+        const cls = "day-btn" + (i === state.dayIdx ? " active" : "") + (dDone ? " done" : "") + (i === todayInfo.todayIdx ? " is-today" : "");
+        const mark = i === todayInfo.todayIdx ? "오늘" : (dDone ? "완료" : "5단어");
+        return `<button type="button" class="${cls}" data-idx="${i}"><span>${d.dayNo}일차</span><span class="mark">${mark}</span></button>`;
       }).join("");
-      const dayBtns = wObj.days.map(d => {
-        const done = isDayDone(wObj.week, d.day);
-        const active = (!state.isWeekend && state.day === d.day);
-        return `<button type="button" class="day-btn ${active ? "active" : ""} ${done ? "done" : ""}" data-day="${d.day}"><span>${d.label}</span><span class="mark">${done ? "완료" : d.day + "일차"}</span></button>`;
-      }).join("") + `<button type="button" class="day-btn wknd ${state.isWeekend ? "active" : ""}" data-day="wknd"><span>주말</span><span class="mark">${wkndDone ? "왕관" : "복습"}</span></button>`;
-
-      pickerHtml = `
-        <div class="selector-panel">
-          <div class="week-row">${weekChips}</div>
-          <div class="day-row">${dayBtns}</div>
-        </div>
-      `;
+      pickerHtml = `<div class="selector-panel"><div class="day-grid">${grid}</div></div>`;
     }
 
-    card.innerHTML = stepHtml + `
+    card.innerHTML = `
+      <div class="step-row">
+        <button type="button" class="${s1Cls}" id="step1Btn">
+          <span>① 오늘 5단어</span>
+          <span class="fs-sub">${state.stage === "study" ? (state.wordIdx + 1) + "/5 학습 중" : "학습 완료"}</span>
+        </button>
+        <span class="flow-arrow">▸</span>
+        <button type="button" class="${s2Cls}" id="step2Btn">
+          <span>② 테스트</span>
+          <span class="fs-sub">${state.stage === "result" ? "완료!" : (done ? "기록 " + getDayBest(dayObj.dayNo) + "/5" : "5문제 도전")}</span>
+        </button>
+      </div>
       <div class="day-switcher-bar">
-        <span class="day-now-label ${state.isWeekend ? "wknd" : ""}">
-          ${state.isWeekend ? `${wObj.week}주차 주말 총복습` : `${wObj.week}주차 ${dObj.label}요일 · ${esc(dObj.title)}`}
+        <span class="day-now-label">
+          ${isToday ? "오늘 · " : ""}${dayObj.dayNo}일차 · ${esc(dayObj.title)}
         </span>
         <button type="button" class="pick-toggle-btn" id="pickerToggle">
-          ${state.pickerOpen ? "닫기 ▲" : "날짜 바꾸기 ▾"}
+          ${state.pickerOpen ? "닫기 ▲" : "다른 날 보기 ▾"}
         </button>
       </div>
       ${pickerHtml}
     `;
 
     document.getElementById("step1Btn").addEventListener("click", () => {
-      state.stage = state.isWeekend ? "review" : "study";
+      state.stage = "study";
       render();
     });
-    document.getElementById("step2Btn").addEventListener("click", () => {
-      if (state.isWeekend) {
-        if (!state.wkndQuiz || state.wkndQuiz.done) state.stage = "quizPick";
-        else state.stage = "quiz";
-        render();
-      } else {
-        startDailyQuiz();
-      }
-    });
-    document.getElementById("step3Btn").addEventListener("click", () => {
-      state.view = "stickers";
-      render();
-    });
+    document.getElementById("step2Btn").addEventListener("click", startDailyQuiz);
     document.getElementById("pickerToggle").addEventListener("click", () => {
       state.pickerOpen = !state.pickerOpen;
       render();
     });
-
     if (state.pickerOpen) {
-      card.querySelectorAll(".week-chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.week = Number(btn.dataset.week);
-          state.day = 1;
-          state.wordIdx = 0;
-          state.fcIdx = 0;
-          state.fcFlipped = false;
-          render();
-        });
-      });
       card.querySelectorAll(".day-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const val = btn.dataset.day;
-          if (val === "wknd") goDay(state.week, 1, true);
-          else goDay(state.week, Number(val), false);
-        });
+        btn.addEventListener("click", () => goDay(Number(btn.dataset.idx)));
       });
     }
   }
 
   function renderStudy(main) {
-    const dObj = getDayObj(state.week, state.day);
-    const item = dObj.words[state.wordIdx];
+    const dayObj = DAYS[state.dayIdx];
+    const item = dayObj.words[state.wordIdx];
     const memorized = isWordMemorized(item.id);
-    const sticker = WORD_STICKERS[state.wordIdx % WORD_STICKERS.length];
-    const isLast = state.wordIdx === dObj.words.length - 1;
+    const isLast = state.wordIdx === dayObj.words.length - 1;
 
-    const dotsHtml = dObj.words.map((w, idx) => {
+    const dotsHtml = dayObj.words.map((w, idx) => {
       const cls = "dot-step" + (idx === state.wordIdx ? " active" : "") + (isWordMemorized(w.id) ? " checked" : "");
       return `<button type="button" class="${cls}" data-idx="${idx}">${idx + 1}</button>`;
     }).join("");
@@ -1464,13 +1009,10 @@ body {
       <div class="dots-bar">${dotsHtml}</div>
 
       <article class="word-card">
-        <div class="word-card-top">
-          <div class="word-meta">
-            <span class="pill pill-num">단어 ${state.wordIdx + 1} / 5</span>
-            <span class="pill pill-pos">${esc(item.pos)}</span>
-            <span class="pill pill-hanja">${esc(item.hanja)}</span>
-          </div>
-          <img class="word-sticker" src="${sticker}" alt="응원 캐릭터">
+        <div class="word-meta">
+          <span class="pill pill-num">단어 ${state.wordIdx + 1} / 5</span>
+          <span class="pill pill-pos">${esc(item.pos)}</span>
+          <span class="pill pill-hanja">${esc(item.hanja)}</span>
         </div>
 
         <div class="big-word">${esc(item.word)}</div>
@@ -1501,7 +1043,7 @@ body {
         </div>
 
         <button type="button" class="memorize-btn ${memorized ? "checked" : ""}" id="memBtn">
-          ${memorized ? "외웠어요! ⭐ (다시 눌러 취소)" : "외웠어요! 별표 찍기 ☆"}
+          ${memorized ? "외웠어요! 체크 완료 ✓" : "외웠어요! 체크하기"}
         </button>
       </article>
 
@@ -1515,16 +1057,13 @@ body {
 
       ${!isLast ? `
         <div class="subtle-jump">
-          <button type="button" class="subtle-link-btn" id="skipToQuiz">이미 아는 단어라면 바로 테스트 풀기 →</button>
+          <button type="button" class="subtle-link-btn" id="skipToQuiz">바로 테스트 풀기 →</button>
         </div>
       ` : ""}
     `;
 
     main.querySelectorAll(".dot-step").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.wordIdx = Number(btn.dataset.idx);
-        render();
-      });
+      btn.addEventListener("click", () => { state.wordIdx = Number(btn.dataset.idx); render(); });
     });
     document.getElementById("memBtn").addEventListener("click", () => {
       if (isWordMemorized(item.id)) LS.del(wordKey(item.id));
@@ -1535,40 +1074,37 @@ body {
       if (state.wordIdx > 0) { state.wordIdx--; render(); }
     });
     const nextBtn = document.getElementById("nextWord");
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        state.wordIdx++;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        render();
-      });
-    }
+    if (nextBtn) nextBtn.addEventListener("click", () => { state.wordIdx++; window.scrollTo({ top: 0, behavior: "smooth" }); render(); });
     const goQuizBtn = document.getElementById("goQuizBtn");
     if (goQuizBtn) goQuizBtn.addEventListener("click", startDailyQuiz);
     const skipBtn = document.getElementById("skipToQuiz");
     if (skipBtn) skipBtn.addEventListener("click", startDailyQuiz);
   }
 
-  function renderQuizSession(main, qState, opts) {
+  function renderQuiz(main) {
+    const dayObj = DAYS[state.dayIdx];
+    const qState = state.quiz;
+    const total = qState.questions.length;
+
     if (qState.done) {
-      const total = qState.questions.length;
       const pct = Math.round((qState.score / total) * 100);
       const isPerfect = qState.score === total;
-      const sticker = isPerfect ? "assets/stickers/usagi_jump.png" : (pct >= 60 ? "assets/stickers/chiikawa_heart.png" : "assets/stickers/chiikawa_wave.png");
+      const emoji = isPerfect ? "🎉" : (pct >= 60 ? "👍" : "💪");
       const msg = isPerfect
-        ? "우와! 만점이에요! 정말 멋져요!"
+        ? "만점이에요! 오늘 어휘를 완벽하게 익혔어요!"
         : pct >= 80
           ? "아주 잘했어요! 거의 다 기억하고 있네요!"
           : pct >= 60
             ? "잘 풀었어요! 헷갈린 단어만 한 번 더 봐요!"
             : "괜찮아요! 한 번 더 풀면 금방 다 맞출 수 있어요!";
+      const hasNext = state.dayIdx + 1 < DAYS.length;
 
       main.innerHTML = `
         <div class="result-card">
-          <img class="result-sticker" src="${sticker}" alt="축하 캐릭터">
+          <div class="result-badge">${emoji}</div>
           <div class="result-score">${qState.score} / ${total}점</div>
           <p class="result-msg">${msg}</p>
-          <div class="stamp-earned">${opts.stampText}</div>
-          <div class="next-mission-note">${opts.boardTip}</div>
+          <div class="next-mission-note">오늘 학습 완료! 가족보드로 돌아가 「완료 신청」을 눌러 주세요.</div>
 
           ${qState.wrongs.length > 0 ? `
             <div class="wrong-list">
@@ -1584,32 +1120,34 @@ body {
               ? `<button type="button" class="btn btn-butter" id="retryWrongBtn">틀린 문제만 다시</button>`
               : `<button type="button" class="btn" id="retryAllBtn">한 번 더 풀기</button>`
             }
-            <button type="button" class="btn btn-mint" id="nextMissionBtn">${opts.nextLabel}</button>
+            ${hasNext ? `<button type="button" class="btn btn-mint" id="nextDayBtn">다음 날 미리보기 ▶</button>` : `<button type="button" class="btn btn-mint" id="firstWordBtn">오늘 단어 다시 보기</button>`}
           </div>
-          ${qState.wrongs.length > 0 ? `
-            <div class="nav-row">
-              <button type="button" class="btn" id="retryAllBtn">처음부터 다시</button>
-            </div>
-          ` : ""}
+          ${qState.wrongs.length > 0 ? `<div class="nav-row"><button type="button" class="btn" id="retryAllBtn">처음부터 다시</button></div>` : ""}
         </div>
       `;
 
-      const retryWrongBtn = document.getElementById("retryWrongBtn");
-      if (retryWrongBtn) retryWrongBtn.addEventListener("click", () => opts.onRestart(qState.wrongs));
-      document.getElementById("retryAllBtn").addEventListener("click", () => opts.onRestart(null));
-      document.getElementById("nextMissionBtn").addEventListener("click", () => opts.onNext());
+      const rw = document.getElementById("retryWrongBtn");
+      if (rw) rw.addEventListener("click", () => {
+        state.stage = "quiz";
+        state.quiz = { questions: buildQuizQuestions(qState.wrongs), idx: 0, score: 0, selected: null, wrongs: [], done: false };
+        render();
+      });
+      document.getElementById("retryAllBtn").addEventListener("click", startDailyQuiz);
+      const nd = document.getElementById("nextDayBtn");
+      if (nd) nd.addEventListener("click", () => goDay(state.dayIdx + 1));
+      const fw = document.getElementById("firstWordBtn");
+      if (fw) fw.addEventListener("click", () => { state.stage = "study"; state.wordIdx = 0; render(); });
       return;
     }
 
     const cur = qState.questions[qState.idx];
-    const total = qState.questions.length;
     const widthPct = ((qState.idx + (qState.selected !== null ? 1 : 0)) / total) * 100;
     const isAnswered = qState.selected !== null;
     const isCorrect = isAnswered && qState.selected === cur.answer;
 
     main.innerHTML = `
       <div class="section-head">
-        <h2 class="section-title">${opts.title}</h2>
+        <h2 class="section-title">${dayObj.dayNo}일차 테스트</h2>
         <span class="section-badge">현재 ${qState.score}점</span>
       </div>
 
@@ -1641,15 +1179,14 @@ body {
 
         ${isAnswered ? `
           <div class="feedback-box ${isCorrect ? "ok" : "bad"}">
-            <img class="feedback-sticker" src="${isCorrect ? OK_STICKERS[qState.idx % OK_STICKERS.length] : BAD_STICKERS[qState.idx % BAD_STICKERS.length]}" alt="반응 캐릭터">
             <div class="feedback-text">
-              ${isCorrect ? "정답이에요! 멋져요!" : `아쉬워요! 정답은 <strong>${esc(cur.answer)}</strong>이에요.`}
+              ${isCorrect ? "⭕ 정답이에요!" : `❌ 아쉬워요! 정답은 <strong>${esc(cur.answer)}</strong>이에요.`}
               <br>${esc(cur.item.word)}: ${esc(cur.item.meaning)}
             </div>
           </div>
           <div class="nav-row">
             <button type="button" class="btn btn-primary" id="nextQBtn">
-              ${qState.idx + 1 < total ? "다음 문제 ▶" : "결과 보기 🎉"}
+              ${qState.idx + 1 < total ? "다음 문제 ▶" : "결과 보기"}
             </button>
           </div>
         ` : ""}
@@ -1661,10 +1198,8 @@ body {
         btn.addEventListener("click", () => {
           const picked = cur.options[Number(btn.dataset.opt)];
           qState.selected = picked;
-          if (picked === cur.answer) {
-            qState.score++;
-            playChime(true);
-          } else {
+          if (picked === cur.answer) { qState.score++; playChime(true); }
+          else {
             playChime(false);
             if (!qState.wrongs.some(w => w.id === cur.item.id)) qState.wrongs.push(cur.item);
           }
@@ -1673,13 +1208,13 @@ body {
       });
     } else {
       document.getElementById("nextQBtn").addEventListener("click", () => {
-        if (qState.idx + 1 < total) {
-          qState.idx++;
-          qState.selected = null;
-        } else {
+        if (qState.idx + 1 < total) { qState.idx++; qState.selected = null; }
+        else {
           qState.done = true;
           state.stage = "result";
-          opts.onComplete(qState.score, total);
+          LS.set(doneKey(dayObj.dayNo), "1");
+          const prev = getDayBest(dayObj.dayNo);
+          if (prev === null || qState.score > prev) LS.set(quizKey(dayObj.dayNo), String(qState.score));
           burstConfetti();
         }
         render();
@@ -1687,282 +1222,14 @@ body {
     }
   }
 
-  function renderWeekendReview(main) {
-    const wObj = getWeekObj(state.week);
-    const weekWords = getWeekWords(state.week);
-    const memInWeek = weekWords.filter(w => isWordMemorized(w.id)).length;
-    const wkndRec = getWkndBest(state.week);
-    const cur = weekWords[state.fcIdx % weekWords.length];
-    const isMem = isWordMemorized(cur.id);
-
-    main.innerHTML = `
-      <div class="wknd-hero">
-        <img src="assets/stickers/trio_hand.png" alt="치이카와 삼총사">
-        <div>
-          <h3>${wObj.week}주차 주말 총복습 (25단어)</h3>
-          <p>외운 단어 ${memInWeek}/25개 ${wkndRec ? "· 최고 기록 " + wkndRec : "· 복습 후 퀴즈에 도전해요!"}</p>
-        </div>
-      </div>
-
-      <div class="section-head" style="margin-top:4px">
-        <h2 class="section-title">카드를 눌러 뜻을 확인해요</h2>
-        <span class="section-badge">${state.fcIdx + 1} / ${weekWords.length}</span>
-      </div>
-
-      <div class="flashcard ${state.fcFlipped ? "flipped" : ""}" id="fcCard">
-        ${!state.fcFlipped ? `
-          <span class="pill pill-pos">${esc(cur.pos)}</span>
-          <div class="fc-word">${esc(cur.word)}</div>
-          <div class="fc-hint">카드를 톡 누르면 뜻과 예문이 나와요!</div>
-        ` : `
-          <span class="pill pill-hanja">${esc(cur.hanja)}</span>
-          <div style="font-family:'Jua',sans-serif;font-size:26px;margin:6px 0">${esc(cur.word)}</div>
-          <p class="fc-meaning">${esc(cur.meaning)}</p>
-          <p class="fc-ex">예) ${esc(cur.examples[0])}</p>
-          <div class="fc-hint">다시 누르면 앞면으로 돌아가요</div>
-        `}
-      </div>
-
-      <div class="nav-row">
-        <button type="button" class="btn" id="fcPrev" ${state.fcIdx === 0 ? "disabled" : ""}>◀ 이전</button>
-        <button type="button" class="btn ${isMem ? "btn-mint" : "btn-butter"}" id="fcKnow">
-          ${isMem ? "알아요! ⭐" : "외웠음 ☆"}
-        </button>
-        <button type="button" class="btn btn-primary" id="fcNext">${state.fcIdx + 1 < weekWords.length ? "다음 ▶" : "퀴즈로!"}</button>
-      </div>
-
-      <div class="nav-row">
-        <button type="button" class="btn btn-pink" id="goWkndQuizPick">주말 복습 퀴즈 도전하기 👑</button>
-      </div>
-    `;
-
-    document.getElementById("fcCard").addEventListener("click", () => {
-      state.fcFlipped = !state.fcFlipped;
-      render();
-    });
-    document.getElementById("fcPrev").addEventListener("click", () => {
-      if (state.fcIdx > 0) { state.fcIdx--; state.fcFlipped = false; render(); }
-    });
-    document.getElementById("fcNext").addEventListener("click", () => {
-      if (state.fcIdx + 1 < weekWords.length) {
-        state.fcIdx++;
-        state.fcFlipped = false;
-        render();
-      } else {
-        state.stage = "quizPick";
-        render();
-      }
-    });
-    document.getElementById("fcKnow").addEventListener("click", () => {
-      if (isWordMemorized(cur.id)) LS.del(wordKey(cur.id));
-      else { LS.set(wordKey(cur.id), "1"); playChime(true); }
-      render();
-    });
-    document.getElementById("goWkndQuizPick").addEventListener("click", () => {
-      state.stage = "quizPick";
-      render();
-    });
-  }
-
-  function renderWeekendQuizPick(main) {
-    const wObj = getWeekObj(state.week);
-    main.innerHTML = `
-      <div class="word-card" style="text-align:center;margin-top:14px">
-        <img src="assets/stickers/usagi_smile.png" alt="우사기" style="width:82px;height:82px;object-fit:contain">
-        <h3 style="font-family:'Jua',sans-serif;font-size:23px;margin:8px 0 6px">${wObj.week}주차 주말 섞기 퀴즈!</h3>
-        <p style="margin:0 0 14px;color:var(--muted);font-size:15px">월~금에 배운 25단어를 랜덤으로 내 드려요.<br>끝까지 풀면 주말 왕관 스티커를 드려요!</p>
-        <div class="wknd-quiz-choices">
-          <button type="button" class="btn btn-butter" id="startWknd10">10문제 가볍게</button>
-          <button type="button" class="btn btn-pink" id="startWknd25">25문제 전체 도전</button>
-        </div>
-        <div class="subtle-jump">
-          <button type="button" class="subtle-link-btn" id="backToFc">← 25단어 카드 다시 보기</button>
-        </div>
-      </div>
-    `;
-    document.getElementById("startWknd10").addEventListener("click", () => startWeekendQuiz(10));
-    document.getElementById("startWknd25").addEventListener("click", () => startWeekendQuiz(25));
-    document.getElementById("backToFc").addEventListener("click", () => {
-      state.stage = "review";
-      render();
-    });
-  }
-
-  function renderStickers(main) {
-    const stats = countStats();
-    let html = `
-      <div class="sticker-top-bar">
-        <h2 class="section-title" style="margin:0">나의 어휘 스티커북</h2>
-        <button type="button" class="back-btn" id="backToLearnBtn">← 오늘 학습으로</button>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-num">${stats.memCount}</div>
-          <div class="stat-lbl">외운 단어 / 100</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">${stats.totalStamps}</div>
-          <div class="stat-lbl">모은 스티커 / 24</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">${stats.wkndStamps}</div>
-          <div class="stat-lbl">주말 왕관 / 4</div>
-        </div>
-      </div>
-    `;
-
-    DATA.forEach(w => {
-      const wkndScore = getWkndBest(w.week);
-      html += `
-        <div class="stamp-week-card">
-          <div class="stamp-week-title">${esc(w.title)}</div>
-          <div class="stamp-grid">
-            ${w.days.map((d, i) => {
-              const done = isDayDone(w.week, d.day);
-              const best = getDayBest(w.week, d.day);
-              return `<button type="button" class="stamp-slot ${done ? "filled" : ""}" data-go-week="${w.week}" data-go-day="${d.day}">
-                ${done ? `<img src="${DAY_STAMP_STICKERS[i]}" alt="칭찬 스티커">` : `<span style="font-size:18px;opacity:0.3">☆</span>`}
-                <span class="s-day">${d.label}</span>
-                ${best !== null ? `<span class="s-score">${best}/5</span>` : ""}
-              </button>`;
-            }).join("")}
-            <button type="button" class="stamp-slot wknd ${wkndScore ? "filled" : ""}" data-go-week="${w.week}" data-go-day="wknd">
-              ${wkndScore ? `<img src="assets/stickers/deco_gift.png" alt="주말 왕관">` : `<span style="font-size:18px;opacity:0.3">👑</span>`}
-              <span class="s-day">주말</span>
-              ${wkndScore ? `<span class="s-score">${wkndScore}</span>` : ""}
-            </button>
-          </div>
-        </div>
-      `;
-    });
-
-    html += `
-      <div class="reset-area">
-        <button type="button" class="reset-link" id="openResetModal">학습 기록 초기화하기</button>
-      </div>
-    `;
-    main.innerHTML = html;
-
-    document.getElementById("backToLearnBtn").addEventListener("click", () => {
-      state.view = "learn";
-      render();
-    });
-    main.querySelectorAll(".stamp-slot").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const w = Number(btn.dataset.goWeek);
-        const dVal = btn.dataset.goDay;
-        if (dVal === "wknd") goDay(w, 1, true);
-        else goDay(w, Number(dVal), false);
-      });
-    });
-    document.getElementById("openResetModal").addEventListener("click", () => {
-      document.getElementById("resetModal").classList.remove("hidden");
-    });
-  }
-
-  // Modal handlers
-  document.getElementById("resetCancel").addEventListener("click", () => {
-    document.getElementById("resetModal").classList.add("hidden");
-  });
-  document.getElementById("resetConfirm").addEventListener("click", () => {
-    ALL_WORDS.forEach(w => LS.del(wordKey(w.id)));
-    DATA.forEach(w => {
-      w.days.forEach(d => {
-        LS.del(doneKey(w.week, d.day));
-        LS.del(quizKey(w.week, d.day));
-      });
-      LS.del(wkndKey(w.week));
-    });
-    state.quiz = null;
-    state.wkndQuiz = null;
-    state.wordIdx = 0;
-    document.getElementById("resetModal").classList.add("hidden");
-    render();
-  });
-
   function render() {
     renderHeader();
     renderStepFlow();
     const main = document.getElementById("appMain");
-
-    if (state.view === "stickers") {
-      renderStickers(main);
-      return;
-    }
-
-    if (!state.isWeekend) {
-      const wObj = getWeekObj(state.week);
-      const dObj = getDayObj(state.week, state.day);
-      if (state.stage === "study") {
-        renderStudy(main);
-      } else {
-        if (!state.quiz) {
-          state.quiz = {
-            questions: buildQuizQuestions(dObj.words, dObj.words.length),
-            idx: 0, score: 0, selected: null, wrongs: [], done: false
-          };
-        }
-        const isFriday = (state.day === 5);
-        const nextWeek = state.week < DATA.length ? state.week + 1 : 1;
-        renderQuizSession(main, state.quiz, {
-          title: `${wObj.week}주차 ${dObj.label}요일 테스트`,
-          stampText: `⭐ ${wObj.week}주차 ${dObj.label}요일 칭찬 스티커 획득!`,
-          boardTip: "오늘 학습 완료! 가족보드로 돌아가 「완료 신청」을 눌러 주세요.",
-          nextLabel: isFriday ? "주말 복습 하러 가기 🎀" : "다음 날 단어 보기 ▶",
-          onComplete(score) {
-            LS.set(doneKey(wObj.week, dObj.day), "1");
-            const prev = getDayBest(wObj.week, dObj.day);
-            if (prev === null || score > prev) LS.set(quizKey(wObj.week, dObj.day), String(score));
-          },
-          onRestart(wrongItems) {
-            const list = wrongItems && wrongItems.length ? wrongItems : dObj.words;
-            state.stage = "quiz";
-            state.quiz = {
-              questions: buildQuizQuestions(list, list.length),
-              idx: 0, score: 0, selected: null, wrongs: [], done: false
-            };
-            render();
-          },
-          onNext() {
-            if (isFriday) goDay(state.week, 1, true);
-            else goDay(state.week, state.day + 1, false);
-          }
-        });
-      }
-    } else {
-      const wObj = getWeekObj(state.week);
-      const weekWords = getWeekWords(state.week);
-      if (state.stage === "review") {
-        renderWeekendReview(main);
-      } else if (state.stage === "quizPick") {
-        renderWeekendQuizPick(main);
-      } else {
-        if (!state.wkndQuiz) state.wkndQuiz = { questions: buildQuizQuestions(weekWords, 10), idx: 0, score: 0, selected: null, wrongs: [], done: false };
-        const nextWeek = state.week < DATA.length ? state.week + 1 : 1;
-        renderQuizSession(main, state.wkndQuiz, {
-          title: `${wObj.week}주차 주말 총복습 퀴즈`,
-          stampText: `👑 ${wObj.week}주차 주말 왕관 스티커 획득!`,
-          boardTip: "주말 복습 완료! 가족보드로 돌아가 「완료 신청」을 눌러 주세요.",
-          nextLabel: `${nextWeek}주차 월요일로 ▶`,
-          onComplete(score, total) {
-            LS.set(wkndKey(wObj.week), score + "/" + total);
-          },
-          onRestart(wrongItems) {
-            const list = wrongItems && wrongItems.length ? wrongItems : weekWords;
-            const cnt = wrongItems && wrongItems.length ? wrongItems.length : state.wkndQuiz.questions.length;
-            state.stage = "quiz";
-            state.wkndQuiz = {
-              questions: buildQuizQuestions(list, cnt),
-              idx: 0, score: 0, selected: null, wrongs: [], done: false
-            };
-            render();
-          },
-          onNext() {
-            goDay(nextWeek, 1, false);
-          }
-        });
-      }
+    if (state.stage === "study") renderStudy(main);
+    else {
+      if (!state.quiz) state.quiz = { questions: buildQuizQuestions(DAYS[state.dayIdx].words), idx: 0, score: 0, selected: null, wrongs: [], done: false };
+      renderQuiz(main);
     }
   }
 
