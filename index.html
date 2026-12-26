@@ -688,6 +688,30 @@ body {
 .wrong-item { font-size: 14px; padding: 5px 0; border-top: 1px dashed #F0D2D6; }
 .wrong-item:first-of-type { border-top: none; }
 
+/* Close notice toast */
+.close-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  max-width: min(92vw, 520px);
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(45, 40, 37, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 400;
+  word-break: keep-all;
+}
+.close-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
 /* Confetti */
 .confetti-piece {
   position: fixed;
@@ -913,6 +937,41 @@ body {
     render();
   }
 
+  let closeToastTimer = null;
+  function showCloseToast(text) {
+    let el = document.getElementById("closeToast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "closeToast";
+      el.className = "close-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    void el.offsetWidth;
+    el.classList.add("show");
+    clearTimeout(closeToastTimer);
+    closeToastTimer = setTimeout(() => el.classList.remove("show"), 3500);
+  }
+
+  // 결과 화면의 「닫기」: 창을 닫을 수 있으면 닫고, 닫히지 않는 환경(일반 브라우저 탭·
+  // 가족보드 WebView)에서는 결과 카드를 닫고 그 날의 단어 학습 첫 화면으로 돌아간 뒤 안내를 띄운다.
+  // history.back()은 직전에 보던 다른 사이트로 이동할 수 있어 쓰지 않는다.
+  function closeResultScreen() {
+    try { window.close(); } catch {}
+    setTimeout(() => {
+      if (document.hidden) return;
+      state.stage = "study";
+      state.wordIdx = 0;
+      state.quiz = null;
+      state.pickerOpen = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+      showCloseToast("브라우저 탭을 닫거나 가족보드로 돌아가 주세요.");
+    }, 300);
+  }
+
   function startDailyQuiz() {
     const dayObj = DAYS[state.dayIdx];
     state.stage = "quiz";
@@ -1120,7 +1179,7 @@ body {
               ? `<button type="button" class="btn btn-butter" id="retryWrongBtn">틀린 문제만 다시</button>`
               : `<button type="button" class="btn" id="retryAllBtn">한 번 더 풀기</button>`
             }
-            ${hasNext ? `<button type="button" class="btn btn-mint" id="nextDayBtn">다음 날 미리보기 ▶</button>` : `<button type="button" class="btn btn-mint" id="firstWordBtn">오늘 단어 다시 보기</button>`}
+            ${hasNext ? `<button type="button" class="btn btn-mint" id="closeBtn">닫기</button>` : `<button type="button" class="btn btn-mint" id="firstWordBtn">오늘 단어 다시 보기</button>`}
           </div>
           ${qState.wrongs.length > 0 ? `<div class="nav-row"><button type="button" class="btn" id="retryAllBtn">처음부터 다시</button></div>` : ""}
         </div>
@@ -1133,8 +1192,8 @@ body {
         render();
       });
       document.getElementById("retryAllBtn").addEventListener("click", startDailyQuiz);
-      const nd = document.getElementById("nextDayBtn");
-      if (nd) nd.addEventListener("click", () => goDay(state.dayIdx + 1));
+      const cb = document.getElementById("closeBtn");
+      if (cb) cb.addEventListener("click", closeResultScreen);
       const fw = document.getElementById("firstWordBtn");
       if (fw) fw.addEventListener("click", () => { state.stage = "study"; state.wordIdx = 0; render(); });
       return;
